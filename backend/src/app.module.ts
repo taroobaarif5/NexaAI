@@ -18,7 +18,9 @@ import { DatabaseMigrationService } from './database-migration.service';
 
     TypeOrmModule.forRoot({
       type: 'better-sqlite3',
-      database: 'nexora.sqlite',
+      driver: require('better-sqlite3'),
+      // Vercel only allows writing inside /tmp.
+      database: process.env.VERCEL ? '/tmp/nexora.sqlite' : 'nexora.sqlite',
       autoLoadEntities: true,
       synchronize: false,
     }),
